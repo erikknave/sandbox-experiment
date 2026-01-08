@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --bg-primary: #0a0c10;
+  --bg-secondary: #0f1115;
+  --bg-tertiary: #151920;
+  --border-color: #1e2430;
+  --border-subtle: #181d26;
+  --text-primary: #c9d1d9;
+  --text-secondary: #6e7681;
+  --text-muted: #484f58;
+  --accent: #4a9eff;
+  --accent-hover: #6bb3ff;
+  --accent-subtle: #4a9eff20;
+  --success: #2ea043;
+  --warning: #c69026;
+  --error: #d73a49;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  font-size: 12px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Custom utilities */
+.panel {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+}
+
+.btn {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 400;
+  transition: all 0.12s ease;
+  cursor: pointer;
+  border: none;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--bg-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.btn-danger {
+  background-color: transparent;
+  color: var(--error);
+  border: 1px solid var(--error);
+}
+
+.btn-danger:hover {
+  background-color: var(--error);
+  color: white;
+}
+
+/* File tree styling */
+.file-tree-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background-color 0.1s ease;
+  font-size: 11px;
+}
+
+.file-tree-item:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.file-tree-item.active {
+  background-color: var(--accent-subtle);
+}
+
+/* Chat styling */
+.chat-message {
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  max-width: 90%;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.chat-message.user {
+  background-color: var(--accent);
+  color: var(--bg-primary);
+  margin-left: auto;
+}
+
+.chat-message.assistant {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.chat-message pre {
+  background-color: var(--bg-primary);
+  padding: 8px;
+  border-radius: 4px;
+  overflow-x: auto;
+  margin: 6px 0;
+  border: 1px solid var(--border-subtle);
+}
+
+.chat-message code {
+  font-family: 'IBM Plex Mono', 'SF Mono', monospace;
+  font-size: 10px;
+}
+
+/* Tool call styling */
+.tool-call {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 6px 10px;
+  margin: 6px 0;
+  font-size: 10px;
+}
+
+.tool-call-name {
+  color: var(--warning);
+  font-weight: 500;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Status indicator */
+.status-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-indicator.running {
+  background-color: var(--success);
+  box-shadow: 0 0 4px var(--success);
+  animation: pulse 2.5s infinite;
+}
+
+.status-indicator.stopped {
+  background-color: var(--error);
+}
+
+.status-indicator.starting {
+  background-color: var(--warning);
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Section headers */
+.section-header {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+/* Monospace text */
+.mono {
+  font-family: 'IBM Plex Mono', 'SF Mono', monospace;
+}
